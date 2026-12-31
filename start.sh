@@ -31,5 +31,9 @@ fi
 echo "[*] Launching BOT/start.sh..."
 bash BOT/start.sh
 EXIT_CODE=$?
+if [ "$EXIT_CODE" -eq 42 ]; then
+    echo "[*] Intentional full-kill reboot (code 42); exiting so host restarts container..."
+    exit 42
+fi
 echo "[!] BOT exited with code ${EXIT_CODE}! Starting fallback Web Terminal (health check = 503)..."
 exec python3 web_terminal.py --fallback "bot exited with code ${EXIT_CODE}"

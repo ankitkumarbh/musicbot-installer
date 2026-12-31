@@ -513,7 +513,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
 <title>Koyeb Fallback Console - musicbot-installer</title>
 <style>
 :root {
@@ -528,16 +528,19 @@ HTML_PAGE = r"""<!DOCTYPE html>
   --red: #f85149;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body {
+html, body {
   background: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  height: 100%;
   height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 header {
+  flex-shrink: 0;
   background: var(--header);
   border-bottom: 1px solid var(--border);
   padding: 10px 16px;
@@ -569,6 +572,7 @@ header {
   color: #ff7b72;
 }
 .bar {
+  flex-shrink: 0;
   background: #1a1e24;
   border-bottom: 1px solid var(--border);
   padding: 8px 16px;
@@ -594,7 +598,8 @@ header {
 .btn-active { border-color: var(--cyan); color: #fff; background: rgba(88,166,255,0.2); }
 .btn-warn { background: rgba(248,81,73,0.15); border-color: rgba(248,81,73,0.4); color: var(--red); }
 .pane {
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
   background: var(--panel);
   padding: 14px;
   overflow-y: auto;
@@ -627,35 +632,49 @@ header {
   min-height: 200px;
 }
 .footer {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
   background: var(--header);
   border-top: 1px solid var(--border);
-  padding: 10px 16px;
+  padding: 10px 12px;
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 .prompt-label {
+  flex-shrink: 0;
   font-family: monospace;
   font-weight: 700;
   color: var(--cyan);
   font-size: 13px;
   white-space: nowrap;
-  max-width: 240px;
+  max-width: 140px;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 #cmd-input {
-  flex: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
   background: #0d1117;
   border: 1px solid var(--border);
   border-radius: 6px;
   color: #fff;
-  padding: 8px 12px;
+  padding: 10px 12px;
   font-family: monospace;
-  font-size: 13px;
+  font-size: 14px;
   outline: none;
 }
-#cmd-input:focus { border-color: var(--cyan); }
+#cmd-input:focus { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(88,166,255,0.25); }
+#run-btn { flex-shrink: 0; padding: 10px 14px; }
+@media (max-width: 520px) {
+  .prompt-label { max-width: 85px; font-size: 12px; }
+  #cmd-input { font-size: 16px; }
+  header { padding: 8px 12px; gap: 6px; }
+  .bar { padding: 6px 12px; }
+}
 .spinner {
   display: inline-block;
   width: 14px;
